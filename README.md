@@ -14,6 +14,19 @@ This plugin adapts the `Project` KBean to simplify the JavaFX setup process.
 - Manage JavaFX modules/kit behind the scene.
 - Run JavaFX apps on any platform directly from a Git repo, no packaging needed.
 
+## Initialization
+
+**Required.** The plugin has no effect on the build until it is initialized. Having it in `jeka.classpath`, or setting its
+properties, is not enough. Either:
+
+- add `@javafx=on` to *jeka.properties*, to [initialize it](https://jeka-dev.github.io/jeka/concepts/kbean-lifecycle/#which-kbeans-are-initialized) on every run of `jeka`;
+- or name it on the command line, to initialize it for that run only: `jeka project: runMain javafx:`.
+
+| Command | Without initialization | With initialization |
+|---|---|---|
+| `jeka project: compile` | The JavaFX dependencies need an explicit version. | Takes the version from `@javafx.version` or the JDK, and adds the libraries of your platform. |
+| `jeka project: runMain`, `runJar` | Runs the application without the JavaFX modules. | Runs it with the JavaFX module path and modules. |
+
 ## How to Use
 
 *This plugin requires JeKa 0.12.0 or greater. Tested with JeKa 0.12.0.*
@@ -28,10 +41,7 @@ jeka.classpath=dev.jeka:javafx-plugin:0.12.0-0
 @javafx.version=25
 ```
 
-`@javafx=on` [initializes the
-plugin](https://jeka-dev.github.io/jeka/concepts/kbean-lifecycle/#which-kbeans-are-initialized) automatically, on every
-run of `jeka`: the JavaFX libraries of your platform are added to the project, and its application runs with the JavaFX
-modules.
+`@javafx=on` is required: see [Initialization](#initialization).
 
 2- Declare needed JavaFX dependencies in the *compile-only* section of your *jeka.project.deps* file.
 
