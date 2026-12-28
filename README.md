@@ -3,7 +3,7 @@
 ![_dev.sample.Build Status](https://github.com/jeka-dev/javafx-plugin/actions/workflows/main.yml/badge.svg)
 [![Maven Central](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Frepo1.maven.org%2Fmaven2%2Fdev%2Fjeka%2Fjavafx-plugin%2Fmaven-metadata.xml&query=%2F%2Frelease&label=maven-central&color=orange)](https://search.maven.org/search?q=g:%22dev.jeka%22%20AND%20a:%22javafx-plugin%22)
 
-# JavaFX plugin for JeKa
+# JavaFX Plugin for JeKa
 
 Build and run a JavaFX application from the source. 
 This plugin adapts the `Project` KBean to simplify the JavaFX setup process.
@@ -27,7 +27,7 @@ properties, is not enough. Either:
 | `jeka project: compile` | The JavaFX dependencies need an explicit version. | Takes the version from `@javafx.version` or the JDK, and adds the libraries of your platform. |
 | `jeka project: runMain`, `runJar` | Runs the application without the JavaFX modules. | Runs it with the JavaFX module path and modules. |
 
-## How to Use
+## Configuration
 
 *This plugin requires JeKa 0.12.0 or greater. Tested with JeKa 0.12.0.*
 
@@ -89,6 +89,6 @@ jeka bundle: pack
 When running on IDE, you must supply the JavaFX modules as JVM options in your launcher.
 To grab those options, execute `jeka javafx: jvmOptions` and copy-paste the result into your IDE launcher configuration.
 
-## Example
+## Examples
 
 - https://github.com/djeang/devtools A graphical toolbox for developers, ported from Maven to Jeka.
