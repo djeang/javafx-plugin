@@ -31,7 +31,7 @@ properties, is not enough. Either:
 
 *This plugin requires JeKa 0.12.0 or greater. Tested with JeKa 0.12.0.*
 
-1- Import the plugin and activate by specifying the following properties in the *jeka.properties* file.  
+1- Import the plugin and initialize it with the following properties in the *jeka.properties* file.  
 
 ```properties
 jeka.classpath=dev.jeka:javafx-plugin:0.12.0-0
