@@ -22,13 +22,16 @@ public class JavafxKBean extends KBean {
 
     private static final String JAVAFX_CLASSIFIER_TESTER_LIB = "org.openjfx:javafx-base:%s:25";
 
-    @JkDoc("Version of JavaFX")
+    @JkDoc("Version of JavaFX. Default: the Java version of the project, or the one of the running JDK.")
     @JkDepSuggest(hint = "org.openjfx:javafx-base:javafx-base:", versionOnly = true)
-    public String version;
+    public String javafxVersion;
 
-    @JkSuggest({"windows", "mac", "unix"})
+    @JkDoc("Operating system the JavaFX libraries are fetched for: windows, mac or linux. Default: the current one.")
+    @JkSuggest({"windows", "mac", "linux"})
     public String targetOs = getRunbase().getProperties().get(JkConstants.JEKA_PLATFORM_OS);
 
+    @JkDoc("Processor architecture the JavaFX libraries are fetched for. When JavaFX publishes no library for it, as for 'amd64', "
+            + "the default ones of the operating system are used. Default: the current one.")
     @JkSuggest({"aarch64", "amd64", "x86", "arm", "arm64"})
     public String targetArch = System.getProperty("os.arch");
 
@@ -103,14 +106,14 @@ public class JavafxKBean extends KBean {
 
 
     private String effectiveVersion() {
-        if ((version == null || version.isBlank())) {
+        if ((javafxVersion == null || javafxVersion.isBlank())) {
             if (projectKBean.project.getJvmTargetVersion() != null) {
                 return projectKBean.project.getJvmTargetVersion().toString();
             } else {
                 return JkJavaVersion.ofCurrent().toString();
             }
         }
-        return version;
+        return javafxVersion;
     }
 
     private void enhanceOptions(List<String> options, JkProject project) {
