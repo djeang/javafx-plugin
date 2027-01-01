@@ -29,12 +29,12 @@ properties, is not enough. Either:
 
 ## Configuration
 
-*This plugin requires JeKa 0.12.0 or greater. Tested with JeKa 0.12.0.*
+*This plugin requires JeKa 0.12.0 or greater. Tested with JeKa 0.12.5.*
 
 1- Import the plugin and initialize it with the following properties in the *jeka.properties* file.  
 
 ```properties
-jeka.classpath=dev.jeka:javafx-plugin:0.12.0-0
+jeka.classpath=dev.jeka:javafx-plugin:0.12.5-0
 @javafx=on
 
 ## Optional. By default, this uses the version of the project's JDK or the running JDK.
