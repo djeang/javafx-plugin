@@ -24,7 +24,7 @@ properties, is not enough. Either:
 
 | Command | Without initialization | With initialization |
 |---|---|---|
-| `jeka project: compile` | The JavaFX dependencies need an explicit version. | Takes the version from `@javafx.version` or the JDK, and adds the libraries of your platform. |
+| `jeka project: compile` | The JavaFX dependencies need an explicit version. | Takes the version from `@javafx.javafxVersion` or the JDK, and adds the libraries of your platform. |
 | `jeka project: runMain`, `runJar` | Runs the application without the JavaFX modules. | Runs it with the JavaFX module path and modules. |
 
 ## Configuration
@@ -38,10 +38,12 @@ jeka.classpath=dev.jeka:javafx-plugin:0.12.0-0
 @javafx=on
 
 ## Optional. By default, this uses the version of the project's JDK or the running JDK.
-@javafx.version=25
+@javafx.javafxVersion=25
 ```
 
 `@javafx=on` is required: see [Initialization](#initialization).
+
+With version `0.12.0-0` or older, `javafxVersion` is named `version`.
 
 2- Declare needed JavaFX dependencies in the *compile-only* section of your *jeka.project.deps* file.
 
